@@ -1,12 +1,12 @@
 ---
-title: "Using the R package anticlust for stimulus selection in experiments"
+title: "Stimulus Set Design for Behavioral Experiments using the R Package anticlust"
 output: 
   rmarkdown::html_vignette:
     number_sections: false
     df_print: kable
 author: Martin Papenberg
 vignette: >
-  %\VignetteIndexEntry{Using the R package anticlust for stimulus selection in experiments}
+  %\VignetteIndexEntry{Stimulus Set Design for Behavioral Experiments using the R Package anticlust}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -30,7 +30,38 @@ registerS3method("knit_print", "matrix", knit_print.matrix)
 
 *Note that I rewrote this vignette in November 2025. The information gathered in this vignette here was quite dated previously, and had a different focus from what I now envision `anticlust` to be used for*
 
-This tutorial shows you how to use the `R` package `anticlust` for stimulus selection in (psychological) experiments. All code can easily be reproduced via Copy & Paste. The tutorial discusses the following functionalities:
+This tutorial shows you how to use the `R` package `anticlust` for designing stimulus sets for behavioral experiments (e.g., in Psychology, Linguistics, or Behavioral Economics). The tutorial distinguishes between two major use cases for stimul set design, corresponding to two types of experimental designs. In a recent publication by Simonsohn et al. (2025), these designs were coined
+
+(a) treated-stimulus designs and
+(b) matched-stimulus designs.
+
+For stimulus selection in treated-stimulus designs, we make use of anticlustering, which is the core method implemented in the `anticlust` package. For stimulus selection in matched-stimulus designs, we will make use of a matching-based techique.
+
+We will discuss two components of the stimulus selection process, i.e.,
+
+(a) selecting the final set of stimuli from a potentially larger ground pool of stimuli
+(b) assigning the stimuli to experimental conditions.
+
+## Treated-stimulus designs
+
+In a treated-stimulus design, the experimental manipulation is orthogonal to stimulus content: any stimulus in the pool could, in principle, be presented under any condition. The example mentioned by Simonsohn et al. (2025) is that one group of participants is presented with a set of news stories that are accompanied with a fact check; another set of participants is presented with the same set of news stories that are *not* accompanied with a fact check. In this case, no partitioning of a stimulus pool is required: One set of stimuli is presented to one group under one condition and to a second group under the other condition.
+
+When a treated-stimulus design is implemented within subjects, a methodological decision arises that is absent from the between-subjects version. Each participant encounters all conditions, e.g., is presented with stories that are accompanied with a fact check or not. Presenting the identical set of stimuli under both conditions would introduce memory and carry-over effects that threaten the interpretability of the results. To circumvent this, the stimulus pool is partitioned into subsets, each of which is paired with one experimental condition. The assignment of subsets to conditions is counterbalanced across participants.
+
+Although counterbalancing protects the design from a systematic confound between stimulus features and conditions, it does not reduce the noise in the individual within-subject comparison. If the two subsets differ in their distribution of observable stimulus features (e.g., topic, length, emotional valence), each participant's treated-versus-control contrast is contaminated by those stimulus differences, inflating the residual variance of the difference scores and reducing statistical power. A systematic allocation procedure such as anticlustering addresses this by ensuring that the subsets are balanced on a set of prespecified stimulus features, so that the within-subject comparison is as clean as possible at the individual level. The purpose of the systematic assignment is therefore not to protect internal validity—which counterbalancing already secures—but to maximise the precision of the treatment-effect estimate.
+
+## Treated-stimulus designs
+
+In a matched-stimulus design, the experimental condition is carried by the stimuli rather than being externally applied to them. Stimuli are sampled separately for each condition, and the conditions are defined by a property of the stimuli. Simonsohn et al. (2025) illustrate this with the comparison of real versus fabricated news stories: a real story can only populate the "real" condition, and a fabricated story can only populate the "fabricated" condition. Each stimulus is intrinsically bound to one condition.
+
+Because the two conditions draw on distinct stimulus objects, the design requires a strategy to ensure that they differ only in the property of interest and not in other---confounding---features. This can be achieved by matching: stimuli are paired such that each stimulus in one condition is as similar as possible to its counterpart in the other condition (e.g., on topic or length). However, no match is exhaustive: the researcher must select a finite set of dimensions on which to pair stimuli, and any dimension left uncontrolled constitutes a potential confound.
+
+## Deciding on the inital stimulus pool
+
+---
+
+
+discusses the following functionalities:
 
 - Subset selection from a larger base of stimuli
 - Divide the selected stimuli into similar groups of stimuli (via anticlustering)
@@ -45,11 +76,19 @@ For the examples in this document, we use norming data for a stimulus set provid
 
 ```{r}
 # look at the head of the data
-head(brunel2025)
+# head(brunel2025)
+plot(
+  brunel2025[, c("valence_target_word", "arousal_target_word")],
+  xlab = "Valence",
+  ylab = "Arousal",
+  cex = .4,
+  pch = 17
+)
+
 ```
 
 ```{r, echo = FALSE}
-cols <- toString(paste0("\`", names(brunel)[3:6], "\`"))
+cols <- toString(paste0("\`", names(brunel2025)[3:6], "\`"))
 ```
 
 The item pool consists of 403 German words, given in the column `target_word`. For their experiments, Brunel et al. investigated how often for a `sentence` the target word is identified (given in the column `percentage_target_word`). 

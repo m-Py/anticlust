@@ -57,4 +57,4 @@ Encoding: UTF-8
 LazyData: true
 NeedsCompilation: yes
 SystemRequirements: Rendering the vignette requires pandoc (<https://pandoc.org/>). 
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0

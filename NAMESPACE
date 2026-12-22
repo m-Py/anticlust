@@ -28,19 +28,25 @@ export(wce)
 importFrom(MASS,ginv)
 importFrom(Matrix,sparseMatrix)
 importFrom(RANN,nn2)
-importFrom(grDevices,palette)
-importFrom(grDevices,rainbow)
-importFrom(graphics,lines)
-importFrom(graphics,par)
-importFrom(graphics,plot)
-importFrom(graphics,points)
-importFrom(stats,as.dist)
-importFrom(stats,as.formula)
-importFrom(stats,contrasts)
-importFrom(stats,cov)
-importFrom(stats,dist)
-importFrom(stats,model.matrix)
-importFrom(stats,rbinom)
-importFrom(stats,sd)
+importFrom(grDevices,
+  palette,
+  rainbow
+)
+importFrom(graphics,
+  lines,
+  par,
+  plot,
+  points
+)
+importFrom(stats,
+  as.dist,
+  as.formula,
+  contrasts,
+  cov,
+  dist,
+  model.matrix,
+  rbinom,
+  sd
+)
 importFrom(utils,combn)
 useDynLib(anticlust, .registration = TRUE)
