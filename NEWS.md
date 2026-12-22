@@ -1,3 +1,34 @@
+
+# anticlust 0.8.18
+
+- Use smaller sample data set in `?kplus_anticlustering`
+
+# anticlust 0.8.17
+
+- Fixes an error in the test suite to allow for double imprecision
+
+# anticlust 0.8.16
+
+**User visible changes**
+
+- New function `feasible_and_infeasible_region_search_anticlustering()` provided by David Buczynski
+- `anticlustering()` now has `method = "fifr"`
+- New function `experimental_allocation()` provided by Dimitry Wintermantel
+- `categories_to_binary()` has a new argument `pairwise_combinations`
+- `fast_anticlustering()` has new arguments `distance` and `lambda`
+
+**Minor**
+
+- `MASS` is now an IMPORTed package instead of only SUGGESTed
+
+# anticlust 0.8.15
+
+- Fixes a regression from version 0.8.14 in `categories_to_binary()`, affecting the way one-hot encoding was conducted internally
+
+# anticlust 0.8.14
+
+- Fixes a regression from version 0.8.13 in `categories_to_binary()`, affecting the way one-hot encoding was conducted internally
+
 # anticlust 0.8.13
 
 **User visible changes**
@@ -8,7 +39,7 @@
 **Documentation**
 
 - Extended documentation on the data input that is accepted by `anticlustering()`
-- Extended documentation in `categories_ton_binary()`
+- Extended documentation in `categories_to_binary()`
 
 **Internal**
 

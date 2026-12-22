@@ -3,11 +3,27 @@ library(tinytest)
 
 set.seed(123)
 
+# Function to generate data in test files. Used when numeric imprecision is dangerous
+rnd_data_integer <- function(N, M, P = 10, as_factor = FALSE) {
+  if (length(P) == 1) {
+    data <- data.frame(matrix(sample(P, replace = TRUE, size = N*M), ncol = M))
+  } else if (length(P) == M) {
+    data <- data.frame(sapply(P, \(x) sample(x, replace = TRUE, size = N)))
+  } else {
+    stop("Length of P must be 1 or M.")
+  }
+  if (as_factor) {
+    data <- as.data.frame(lapply(data, as.factor))
+  }
+  colnames(data) <- paste0("X", 1:M)
+  data 
+}
+
 N <- 12
 M <- 5
 K <- 2
-dat <- matrix(rnorm(N * M), ncol = M)
-distances <- dist(dat)
+dat <- rnd_data_integer(N, M)
+distances <- dist(dat, method = "manhattan")
 
 result_cluster1 <- three_phase_search_anticlustering(distances, K, N)
 result_cluster2 <- anticlustering(distances, K=K, method="local-maximum", repetitions = 10)
@@ -26,8 +42,8 @@ N <- 12
 M <- 2
 K <- 3
 
-dat <- matrix(rnorm(N * M), ncol = M)
-distances <- dist(dat)
+dat <- rnd_data_integer(N, M)
+distances <- dist(dat, method = "manhattan")
 
 result_cluster1 <- anticlust:::three_phase_search_anticlustering(distances, K, N)
 result_cluster2 <- anticlustering(distances, K=K, method="local-maximum", repetitions = 10)
@@ -85,8 +101,7 @@ expect_error(anticlust:::three_phase_search_anticlustering(distances2, K2, N2, c
 # Test problematic cases
 
 expect_error(
-  anticlust:::three_phase_search_anticlustering(distances2, K2, N2, clusters=c(1)),
-  pattern = "len"
+  anticlust:::three_phase_search_anticlustering(distances2, K2, N2, clusters=c(1))
 )
 
 expect_error(

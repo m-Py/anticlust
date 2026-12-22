@@ -10,7 +10,8 @@
 #' (2020; <doi:10.1111/bmsp.12186>), Papenberg (2024; 
 #' <doi:10.1111/bmsp.12315>), Papenberg, Wang, et al. (2025; 
 #' <doi:10.1016/j.crmeth.2025.101137>), Papenberg, Breuer, et al. (2025; 
-#' <doi:10.1017/psy.2025.10052>), and Yang et al. (2022; <doi:10.1016/j.ejor.2022.02.003>). 
+#' <doi:10.1017/psy.2025.10052>), Yang et al. (2022; <doi:10.1016/j.ejor.2022.02.003>),
+#' and Wu et al. (2025; <doi.org/10.1016/j.cor.2025.107030>).
 #'
 #' @param x The data input. Can be one of two structures: (1) A
 #'     feature matrix where rows correspond to elements and columns
@@ -30,7 +31,7 @@
 #'     natively supported. May also be a user-defined function. See
 #'     Details.
 #' @param method One of "exchange" (default) , "local-maximum",
-#'     "brusco", "ilp", "2PML", or "3phase".  See Details.
+#'     "brusco", "ilp", "2PML", "3phase", or "fifr".  See Details.
 #' @param preclustering Boolean. Should a preclustering be conducted
 #'     before anticlusters are created? Defaults to \code{FALSE}. See
 #'     Details.
@@ -40,8 +41,8 @@
 #' @param repetitions The number of times a search heuristic is
 #'     initiated when using \code{method = "exchange"}, \code{method =
 #'     "local-maximum"}, \code{method = "brusco"}, \code{method = "3phase"}, 
-#'     or \code{method = "2PML"}. In the end, the best objective found across 
-#'     the repetitions is returned.
+#'     \code{method = "fifr"}, or \code{method = "2PML"}. In the end, the 
+#'     best objective found across the repetitions is returned.
 #' @param standardize Boolean. If \code{TRUE} and \code{x} is a
 #'     feature matrix, the data is standardized through a call to
 #'     \code{\link{scale}} before the optimization starts. This
@@ -232,7 +233,9 @@
 #' that the algorithm runs before terminating. For consistency with our other 
 #' methods in anticlust, we are however using a maximum number of repetitions. 
 #' Our default is 50 repetitions, which may be increased (but not decreased!) 
-#' with the \code{repetitions} argument. 
+#' with the \code{repetitions} argument. Using the same adaptation for the repetitions
+#' argument, version 0.8.16 introduced for the Feasible and infeasible region 
+#' search algorithm by Wu et al. (2025) via \code{method = "fifr"}.
 #'
 #' \strong{Optimal anticlustering}
 #'
@@ -465,9 +468,9 @@
 #' approach. British Journal of Mathematical and Statistical
 #' Psychology, 73, 275-396. https://doi.org/10.1111/bmsp.12186
 #' 
-#' Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. 
-#' (2025). Extending the Bicriterion Approach for Anticlustering: 
-#' Exact and Hybrid Approaches. Advance online publication. Psychometrika.
+#' Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). 
+#' Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid 
+#' Approaches. Psychometrika, 90(5), 1789–1808. https://doi.org/10.1017/psy.2025.10052
 #' 
 #' Papenberg, M., & Klau, G. W. (2021). Using anticlustering to partition 
 #' data sets into equivalent parts. Psychological Methods, 26(2), 
@@ -490,10 +493,15 @@
 #' heuristic methods for creating maximally diverse groups. Journal of the 
 #' Operational Research Society, 49(6), 635-646. https://doi.org/10.1057/palgrave.jors.2600510
 #' 
+#' Wu, X., Feng, J., Yang, J., & Zhang, Y. (2025). Feasible and infeasible region 
+#' search for the maximally diverse grouping problem. Computers & Operations Research, 179,
+#' 107030. https://doi.org/10.1016/j.cor.2025.107030
+#' 
 #' Yang, X., Cai, Z., Jin, T., Tang, Z., & Gao, S. (2022). A three-phase search 
 #' approach with dynamic population size for solving the maximally diverse grouping 
 #' problem. European Journal of Operational Research, 302(3), 925-953. 
 #' https://doi.org/10.1016/j.ejor.2022.02.003
+#' 
 #'
 
 anticlustering <- function(x, K, objective = "diversity", method = "exchange",
@@ -539,7 +547,7 @@ anticlustering <- function(x, K, objective = "diversity", method = "exchange",
     }
     need_distance_matrix <- objective %in% c("diversity", "average-diversity", "dispersion") # this case is clear - objectives are computed from distances
     # some algorithms always use distance matrix even for kmeans/kplus that are usually computed from the features directly
-    need_distance_matrix <- need_distance_matrix | method %in% c("3phase", "brusco")
+    need_distance_matrix <- need_distance_matrix | method %in% c("3phase", "brusco", "fifr")
     need_distance_matrix <- need_distance_matrix | argument_exists(cannot_link)
     need_distance_matrix <- need_distance_matrix | argument_exists(must_link)
     need_distance_matrix <- need_distance_matrix | sum(is.na(x)) > 0 # use dist() to deal with NAs.
@@ -565,18 +573,23 @@ anticlustering <- function(x, K, objective = "diversity", method = "exchange",
     ))
   }
   
-  if (method == "3phase") {
+  if (method %in% c("3phase", "fifr")) {
     if (length(K) == NUMBER_OF_ANTICLUSTERS) {
       clusters <- K
     } else {
       clusters <- NULL
     }
-    return(
-      three_phase_search_anticlustering(
+    if (method =="3phase") { 
+      return(three_phase_search_anticlustering(
         x, K = NUMBER_OF_ANTICLUSTERS, N = N, clusters = clusters,
         number_iterations = min(repetitions, 50)
-      )
-    )
+      ))
+    } else if (method == "fifr") {
+      return(feasible_and_infeasible_region_search_anticlustering(
+        x, K = NUMBER_OF_ANTICLUSTERS, N = N, clusters = clusters,
+        number_iterations = min(repetitions, 50)
+      ))
+    }
   }
   
   ## Exact method using ILP

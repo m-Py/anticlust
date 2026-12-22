@@ -28,9 +28,15 @@ If you are using the three phase search algorithm you should cite the paper by Y
 
 You are using the three phase search algorithm if you are using `anticlustering()` with `method = "3phase"` or if you are using the function `three_phase_search_anticlustering()`.
 
+If you are using the feasible and infeasible region search algorithm you should cite the paper by Wu et al (2022):
+
+- Wu, X., Feng, J., Yang, J., & Zhang, Y. (2025). Feasible and infeasible region search for the maximally diverse grouping problem. *Computers & Operations Research, 179*, 107030. https://doi.org/10.1016/j.cor.2025.107030
+
+You are using the feasible and infeasible region search if you are using `anticlustering()` with `method = "fifr"` or if you are using the function `feasible_and_infeasible_region_search_anticlustering()`.
+
 If you are using cannot-link constraints by using the argument `cannot_link` in `anticlustering()`, this is the relevant paper:
 
-- Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. Psychometrika. Advance online publication. https://doi.org/10.1017/psy.2025.10052
+- Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. *Psychometrika, 90*(5), 1789–1808. https://doi.org/10.1017/psy.2025.10052
 
 If you are using must-link constraints by using the argument `must_link` in `anticlustering()`, this is the relevant paper:
 
@@ -38,13 +44,13 @@ If you are using must-link constraints by using the argument `must_link` in `ant
 
 If you are using the average diversity objective, the following is the appropriate reference:
 
-- Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. Psychometrika. Advance online publication. https://doi.org/10.1017/psy.2025.10052
+- Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. *Psychometrika, 90*(5), 1789–1808. https://doi.org/10.1017/psy.2025.10052
 
 You are using the average diversity objective when you are using `objective = "average-diversity"` in `anticlustering()` or `average_diversity = TRUE` in `bicriterion_anticlustering()`.
 
 If you are using the function `optimal_dispersion()`, this is the appropriate reference: 
 
-Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. Psychometrika. Advance online publication. https://doi.org/10.1017/psy.2025.10052
+- Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. *Psychometrika, 90*(5), 1789–1808. https://doi.org/10.1017/psy.2025.10052
 
 ## References for anticlustering algorithms
 
@@ -108,7 +114,7 @@ Mohebi, S., Zanella, A., & Zorzi, M. (2022). *Pilot reuse in cell-free massive M
 
 Papenberg, M. (2024). K-plus Anticlustering: An Improved k-means Criterion for Maximizing Between-Group Similarity. *British Journal of Mathematical and Statistical Psychology, 77* (1), 80--102. https://doi.org/10.1111/bmsp.12315
 
-Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. Psychometrika. Advance online publication. https://doi.org/10.1017/psy.2025.10052
+Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid Approaches. *Psychometrika, 90*(5), 1789–1808. https://doi.org/10.1017/psy.2025.10052
 
 Papenberg, M., & Klau, G. W. (2021). Using anticlustering to partition data sets into equivalent parts. *Psychological Methods, 26*(2), 161--174. https://doi.org/10.1037/met0000301
 
@@ -126,6 +132,8 @@ Germany: Springer.
 Weitz, R. R., & Lakshminarayanan, S. (1996). On a heuristic for the final exam scheduling problem. *Journal of the Operational Research Society, 47*(4), 599--600.
 
 Weitz, R. R., & Lakshminarayanan, S. (1998). An empirical comparison of heuristic methods for creating maximally diverse groups. *Journal of the Operational Research Society, 49*(6), 635--646. https://doi.org/10.1057/palgrave.jors.2600510
+
+Wu, X., Feng, J., Yang, J., & Zhang, Y. (2025). Feasible and infeasible region search for the maximally diverse grouping problem. *Computers & Operations Research, 179*, 107030. https://doi.org/10.1016/j.cor.2025.107030
 
 Yang, X., Cai, Z., Jin, T., Tang, Z., & Gao, S. (2022). A three-phase search approach with dynamic population size for solving the maximally diverse grouping problem. *European Journal of Operational Research, 302*(3), 925--953.
 

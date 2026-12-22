@@ -40,7 +40,7 @@ natively supported. May also be a user-defined function. See
 Details.}
 
 \item{method}{One of "exchange" (default) , "local-maximum",
-"brusco", "ilp", "2PML", or "3phase".  See Details.}
+"brusco", "ilp", "2PML", "3phase", or "fifr".  See Details.}
 
 \item{preclustering}{Boolean. Should a preclustering be conducted
 before anticlusters are created? Defaults to \code{FALSE}. See
@@ -53,8 +53,8 @@ between groups. See Details.}
 \item{repetitions}{The number of times a search heuristic is
 initiated when using \code{method = "exchange"}, \code{method =
 "local-maximum"}, \code{method = "brusco"}, \code{method = "3phase"}, 
-or \code{method = "2PML"}. In the end, the best objective found across 
-the repetitions is returned.}
+\code{method = "fifr"}, or \code{method = "2PML"}. In the end, the 
+best objective found across the repetitions is returned.}
 
 \item{standardize}{Boolean. If \code{TRUE} and \code{x} is a
 feature matrix, the data is standardized through a call to
@@ -87,7 +87,8 @@ Klau (2021; <doi:10.1037/met0000301>), Brusco et al.
 (2020; <doi:10.1111/bmsp.12186>), Papenberg (2024; 
 <doi:10.1111/bmsp.12315>), Papenberg, Wang, et al. (2025; 
 <doi:10.1016/j.crmeth.2025.101137>), Papenberg, Breuer, et al. (2025; 
-<doi:10.1017/psy.2025.10052>), and Yang et al. (2022; <doi:10.1016/j.ejor.2022.02.003>).
+<doi:10.1017/psy.2025.10052>), Yang et al. (2022; <doi:10.1016/j.ejor.2022.02.003>),
+and Wu et al. (2025; <doi.org/10.1016/j.cor.2025.107030>).
 }
 \details{
 This function is used to solve anticlustering. That is, the data
@@ -251,7 +252,9 @@ changes of their default procedure, in particular they used a maximum "time"
 that the algorithm runs before terminating. For consistency with our other 
 methods in anticlust, we are however using a maximum number of repetitions. 
 Our default is 50 repetitions, which may be increased (but not decreased!) 
-with the \code{repetitions} argument. 
+with the \code{repetitions} argument. Using the same adaptation for the repetitions
+argument, version 0.8.16 introduced for the Feasible and infeasible region 
+search algorithm by Wu et al. (2025) via \code{method = "fifr"}.
 
 \strong{Optimal anticlustering}
 
@@ -483,9 +486,9 @@ diversity and dispersion criteria for anticlustering: A bicriterion
 approach. British Journal of Mathematical and Statistical
 Psychology, 73, 275-396. https://doi.org/10.1111/bmsp.12186
 
-Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. 
-(2025). Extending the Bicriterion Approach for Anticlustering: 
-Exact and Hybrid Approaches. Advance online publication. Psychometrika.
+Papenberg, M., Breuer, M., Diekhoff, M., Tran, N. K., & Klau, G. W. (2025). 
+Extending the Bicriterion Approach for Anticlustering: Exact and Hybrid 
+Approaches. Psychometrika, 90(5), 1789–1808. https://doi.org/10.1017/psy.2025.10052
 
 Papenberg, M., & Klau, G. W. (2021). Using anticlustering to partition 
 data sets into equivalent parts. Psychological Methods, 26(2), 
@@ -507,6 +510,10 @@ Control and Cybernetics, 15, 213-218.
 Weitz, R. R., & Lakshminarayanan, S. (1998). An empirical comparison of 
 heuristic methods for creating maximally diverse groups. Journal of the 
 Operational Research Society, 49(6), 635-646. https://doi.org/10.1057/palgrave.jors.2600510
+
+Wu, X., Feng, J., Yang, J., & Zhang, Y. (2025). Feasible and infeasible region 
+search for the maximally diverse grouping problem. Computers & Operations Research, 179,
+107030. https://doi.org/10.1016/j.cor.2025.107030
 
 Yang, X., Cai, Z., Jin, T., Tang, Z., & Gao, S. (2022). A three-phase search 
 approach with dynamic population size for solving the maximally diverse grouping 

@@ -1,5 +1,21 @@
 
 library("anticlust")
+library(tinytest)
+# Function to generate data in test files. Used when numeric imprecision is dangerous
+rnd_data_integer <- function(N, M, P = 10, as_factor = FALSE) {
+  if (length(P) == 1) {
+    data <- data.frame(matrix(sample(P, replace = TRUE, size = N*M), ncol = M))
+  } else if (length(P) == M) {
+    data <- data.frame(sapply(P, \(x) sample(x, replace = TRUE, size = N)))
+  } else {
+    stop("Length of P must be 1 or M.")
+  }
+  if (as_factor) {
+    data <- as.data.frame(lapply(data, as.factor))
+  }
+  colnames(data) <- paste0("X", 1:M)
+  data 
+}
 
 # all levels of heuristicism work and that exact approach has best objective
 conditions <- expand.grid(m = 1:4, p = 2)
@@ -26,10 +42,11 @@ for (k in 1:nrow(conditions)) {
 N <- 30
 K <- 3
 M <- 5
-dat <- matrix(rnorm(N*M), ncol = M)
+dat <- rnd_data_integer(N, M)
+distances <- dist(dat, method = "manhattan")
 
-ILP <- anticlustering(dat, K = K, objective = "dispersion", method = "ilp")
-HEURISTIC <- anticlustering(dat, K = K, objective = "dispersion", method = "local-maximum")
+ILP <- anticlustering(distances, K = K, objective = "dispersion", method = "ilp")
+HEURISTIC <- anticlustering(distances, K = K, objective = "dispersion", method = "local-maximum")
 
-expect_true(dispersion_objective(dat, ILP) >= dispersion_objective(dat, HEURISTIC))
+expect_true(dispersion_objective(distances, ILP) >= dispersion_objective(distances, HEURISTIC))
 expect_true(all(table(ILP) == N/K))
