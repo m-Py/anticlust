@@ -42,6 +42,8 @@ We will discuss two components of the stimulus selection process, i.e.,
 (a) selecting the final set of stimuli from a potentially larger ground pool of stimuli
 (b) assigning the stimuli to experimental conditions.
 
+The vignette is organized as follows: First, we establish
+
 ## Treated-stimulus designs
 
 In a treated-stimulus design, the experimental manipulation is orthogonal to stimulus content: any stimulus in the pool could, in principle, be presented under any condition. The example mentioned by Simonsohn et al. (2025) is that one group of participants is presented with a set of news stories that are accompanied with a fact check; another set of participants is presented with the same set of news stories that are *not* accompanied with a fact check. In this case, no partitioning of a stimulus pool is required: One set of stimuli is presented to one group under one condition and to a second group under the other condition.
@@ -57,6 +59,10 @@ In a matched-stimulus design, the experimental condition is carried by the stimu
 Because the two conditions draw on distinct stimulus objects, the design requires a strategy to ensure that they differ only in the property of interest and not in other---confounding---features. This can be achieved by matching: stimuli are paired such that each stimulus in one condition is as similar as possible to its counterpart in the other condition (e.g., on topic or length). However, no match is exhaustive: the researcher must select a finite set of dimensions on which to pair stimuli, and any dimension left uncontrolled constitutes a potential confound.
 
 ## Deciding on the inital stimulus pool
+
+- Similarity or matching-based: select pairs of similar stimuli and select the best matches (Lahl & Pietrowsky, 2006)
+- Selecting representative subsets; tension: coverage (over-sampling less-dense regions) vs. upholding the densitiy of the original distribution? (discussed in "Representative subset selection", Daszykowski et al., 2002; DOI: 10.1016/S0003-2670(02)00651-7; KADEX, OptiSim seems to be particularly interesting!)
+- User-defined constraints, substantive reasons (e.g., valence should not exceed a certain value; random sampling from all items that fit this requirement
 
 ---
 
